@@ -1,12 +1,13 @@
 # Mesoni · estado del entrenamiento
 
-Página pública: <https://xeesexariot.github.io/mesoni-estado/>
+Página pública: <https://train.xeesexariot.dev> (GitHub Pages detrás de Cloudflare; archivo `CNAME`).
 
 Mesoni es un asistente de cocina de un proyecto académico que se entrena en un
 solo equipo con una GPU de 6 GB. Esta página decide qué mostrar:
 
-- **Equipo conectado** (responde `https://train.xeesexariot.dev/api/pulso`):
-  la vista del entrenamiento en vivo, en un iframe.
+- **Equipo conectado** (responde `https://train-vivo.xeesexariot.dev/api/pulso`,
+  el túnel de Cloudflare hacia el equipo): la vista del entrenamiento en vivo,
+  en un iframe.
 - **Equipo desconectado**: el último estado conocido, con las respuestas
   correctas del examen por rotación y el avance de cada sección.
 

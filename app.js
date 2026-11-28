@@ -1,11 +1,12 @@
 "use strict";
-// Mesoni · entrenamiento. Prueba si el equipo responde (train.xeesexariot.dev,
-// /api/pulso). Si responde, muestra la vista en vivo en un iframe; si no, el
+// Mesoni · entrenamiento (https://train.xeesexariot.dev: GitHub Pages detrás de
+// Cloudflare). Prueba si el equipo responde (train-vivo.xeesexariot.dev, el
+// túnel a la vista en vivo, /api/pulso). Si responde, muestra la vista en vivo en un iframe; si no, el
 // último estado conocido: el que el equipo publicó aquí (estado.json) o el
 // que este navegador vio por última vez, el más reciente de los dos. Sigue
 // probando: cambia sola en cuanto el equipo se conecta o se desconecta.
 (() => {
-  const VIVO = "https://train.xeesexariot.dev";
+  const VIVO = "https://train-vivo.xeesexariot.dev";
   const CADA_FUERA = 20, CADA_DENTRO = 30, REINTENTO = 10, ESPERA = 8000;
   const TEMA = { servos: ["Servos", "#b76b1c"], magallanes: ["Magallanes", "#c467bd"], ghidra: ["Ghidra", "#179765"],
     chile: ["Chile", "#b71532"], robotica: ["Robótica", "#7a4b9a"] };
@@ -235,10 +236,10 @@
 
   function tic() {
     if (modo === "dentro") return;
-    if (probando) return ponerEstado(modo, "probando train.xeesexariot.dev…");
+    if (probando) return ponerEstado(modo, "probando la conexión con el equipo…");
     const s = Math.max(0, Math.round((proximo - Date.now()) / 1000));
     ponerEstado(modo === "buscando" ? "buscando" : "desconectado",
-      `train.xeesexariot.dev ${error || "no responde"} · vuelvo a probar en ${s} s`);
+      `el equipo ${error || "no responde"} · vuelvo a probar en ${s} s`);
   }
 
   async function probar() {
