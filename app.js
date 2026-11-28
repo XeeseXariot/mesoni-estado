@@ -12,6 +12,10 @@
   const MOTIVO = { apagado: "publicado al apagarse el equipo", ronda_fin: "publicado tras una ronda",
     seccion_lista: "publicado al cerrar una sección", fin: "publicado al terminar la corrida",
     manual: "publicado por el equipo" };
+  // Los nombres de sección son identificadores sin tildes; así se leen bien.
+  const PALABRA = { codigo: "código", diagnostico: "diagnóstico", sintesis: "síntesis", gastronomia: "gastronomía",
+    cinematica: "cinemática", adaptacion: "adaptación", robotica: "robótica", chile: "Chile", ghidra: "Ghidra",
+    dos: "DOS", win98: "Windows 98" };
   const SVG = "http://www.w3.org/2000/svg";
   const $ = (id) => document.getElementById(id);
   const fuera = $("fuera"), conexion = $("conexion"), boton = $("probar");
@@ -186,7 +190,8 @@
       caja.append(el("div", { class: "tema", estilo: { "--c": color } }, el("span", { class: "chip" }),
         el("b", { texto: nombre.toUpperCase() }), el("span", { texto: `${ok}/${n} correctas` })));
       for (const s of ss) {
-        const corto = (s.s.startsWith(`${t}_`) ? s.s.slice(t.length + 1) : s.s).replace(/_/g, " ");
+        const corto = (s.s.startsWith(`${t}_`) ? s.s.slice(t.length + 1) : s.s).split("_")
+          .map((w) => PALABRA[w] || w).join(" ");
         const riel = el("div", { class: "riel" });
         if (s.n) riel.append(el("div", { class: "lleno", estilo: { width: `${(100 * s.ok) / s.n}%` } }));
         riel.append(el("div", { class: "meta", estilo: { left: `${100 * meta}%` } }));
