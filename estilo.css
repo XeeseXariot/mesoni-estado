@@ -1,0 +1,157 @@
+/* Mesoni · entrenamiento: la página que se ve cuando el equipo no está
+   conectado. Mismos colores que la vista en vivo (train.xeesexariot.dev). */
+:root {
+  color-scheme: dark;
+  --fondo: #020710;
+  --panel: rgba(6, 22, 40, 0.86);
+  --cian: #35d6ff;
+  --ambar: #ffb02e;
+  --verde: #3dffa8;
+  --rojo: #ff5d5d;
+  --texto: #cfe6f7;
+  --tenue: #6f93b0;
+  --borde: #1d4f73;
+  --borde-2: #143a57;
+  --riel: #0d2740;
+  --mono: "JetBrains Mono", "Fira Code", "SF Mono", ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--fondo);
+  background-image:
+    radial-gradient(rgba(53, 214, 255, 0.10) 1px, transparent 1.4px),
+    linear-gradient(180deg, #020710 0%, #041527 55%, #020710 100%);
+  background-size: 28px 28px, 100% 100%;
+  background-attachment: fixed;
+  color: var(--texto);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--cian); }
+.oculto { display: none !important; }
+small { color: var(--tenue); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+h2 { margin: 0 0 8px; font-size: inherit; font-weight: 400; }
+
+/* Si el equipo responde enseguida, esta vista ni se alcanza a ver. */
+.fuera {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px 16px 28px;
+  animation: aparecer 0.35s ease 1.2s both;
+}
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--borde);
+  background: var(--panel);
+}
+.marca { display: flex; align-items: center; gap: 10px; }
+.marca b { display: block; letter-spacing: 0.32em; font-size: 14px; color: #e8f6ff; }
+.logo {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 3px solid var(--cian);
+  background: radial-gradient(circle, var(--ambar) 0 34%, transparent 36%);
+}
+.conexion { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.con-texto { min-width: 0; }
+.con-texto b { display: block; letter-spacing: 0.14em; }
+.con-texto small { display: block; text-transform: none; letter-spacing: 0.02em; font-size: 10.5px; }
+.punto { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--tenue); }
+.conexion[data-estado="buscando"] .punto { animation: latir 1s ease-in-out infinite alternate; }
+.conexion[data-estado="desconectado"] .punto { background: var(--ambar); box-shadow: 0 0 10px rgba(255, 176, 46, 0.6); }
+.conexion[data-estado="desconectado"] b { color: var(--ambar); }
+@keyframes latir { from { opacity: 0.25; } to { opacity: 1; } }
+#probar {
+  flex: none;
+  padding: 6px 10px;
+  border: 1px solid var(--borde);
+  background: transparent;
+  letter-spacing: 0.12em;
+  font-size: 10.5px;
+}
+#probar:hover, #probar:focus-visible { border-color: var(--cian); color: #fff; outline: none; }
+#probar:disabled { opacity: 0.5; cursor: progress; }
+
+.explica { color: var(--tenue); max-width: 72ch; margin: 14px 2px; }
+
+.ultimo { margin: 10px 2px 14px; }
+.ultimo p { margin: 2px 0 0; font-size: 13px; color: #e8f6ff; }
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.cifra { border: 1px solid var(--borde-2); background: var(--panel); padding: 10px 12px; }
+.cifra .valor { display: block; margin: 4px 0 2px; font-size: 22px; color: #f2faff; letter-spacing: 0.02em; }
+.cifra .valor i { font-style: normal; font-size: 13px; color: var(--tenue); }
+.cifra .sub { display: block; color: var(--tenue); font-size: 11px; }
+
+.panel { border: 1px solid var(--borde-2); background: var(--panel); padding: 12px 14px; margin-bottom: 14px; }
+.nota { color: var(--tenue); margin: 6px 0 8px; font-size: 11px; }
+.ok { color: var(--verde); }
+
+.historia { width: 100%; min-height: 190px; }
+.historia svg { display: block; width: 100%; height: auto; overflow: visible; }
+.historia text { font-family: var(--mono); }
+.historia .punto-h { cursor: default; }
+.historia .punto-h:hover circle.marca-h, .historia .punto-h:focus circle.marca-h { stroke: #fff; }
+.tip {
+  position: fixed;
+  z-index: 5;
+  pointer-events: none;
+  padding: 6px 8px;
+  border: 1px solid var(--borde);
+  background: rgba(2, 7, 16, 0.96);
+  color: var(--texto);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tema { margin: 12px 0 4px; display: flex; align-items: baseline; gap: 8px; }
+.tema .chip { width: 10px; height: 10px; border-radius: 2px; background: var(--c); align-self: center; }
+.tema b { letter-spacing: 0.12em; }
+.tema span { color: var(--tenue); font-size: 11px; }
+.fila {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.3fr) minmax(120px, 2fr) 56px minmax(150px, 1.1fr);
+  align-items: center;
+  gap: 4px 12px;
+  padding: 3px 0 3px 18px;
+  border-top: 1px solid rgba(20, 58, 87, 0.5);
+}
+.fila .nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila .cuenta { text-align: right; }
+.fila .perdida { color: var(--tenue); font-size: 11px; white-space: nowrap; }
+.riel { position: relative; height: 8px; background: var(--riel); border-radius: 0 4px 4px 0; }
+.riel .lleno { position: absolute; inset: 0 auto 0 0; background: var(--c); border-radius: 0 4px 4px 0; }
+.riel .meta { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ambar); }
+
+.pie { margin-top: 18px; text-align: center; }
+.pie small { text-transform: none; letter-spacing: 0.04em; font-size: 10.5px; }
+
+.vivo { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--fondo); }
+
+@media (max-width: 640px) {
+  .fila { grid-template-columns: 1fr 56px; padding-left: 8px; }
+  .fila .riel { grid-column: 1 / -1; grid-row: 2; }
+  .fila .perdida { grid-column: 1 / -1; }
+  .conexion { width: 100%; }
+  .con-texto { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fuera { animation-duration: 0s; }
+  .conexion[data-estado="buscando"] .punto { animation: none; }
+}

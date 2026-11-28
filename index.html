@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mesoni · entrenamiento</title>
+<meta name="description" content="Estado del entrenamiento de Mesoni, un asistente de cocina de un proyecto académico: en vivo cuando su equipo está conectado; si no, el último estado que publicó.">
+<meta name="theme-color" content="#020710">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://train.xeesexariot.dev; frame-src https://train.xeesexariot.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main id="fuera" class="fuera">
+  <header class="barra">
+    <div class="marca">
+      <span class="logo" aria-hidden="true"></span>
+      <div><b>MESONI</b><small>Centro de entrenamiento</small></div>
+    </div>
+    <div class="conexion" id="conexion" data-estado="buscando">
+      <span class="punto" aria-hidden="true"></span>
+      <div class="con-texto">
+        <b id="con-estado">BUSCANDO EL EQUIPO</b>
+        <small id="con-detalle">train.xeesexariot.dev</small>
+      </div>
+      <button id="probar" type="button">PROBAR AHORA</button>
+    </div>
+  </header>
+
+  <p class="explica">
+    Mesoni aprende en un solo equipo con una GPU de 6&nbsp;GB. Cuando ese equipo está conectado, aquí se ve
+    su entrenamiento en vivo; cuando no, el último estado que alcanzó a publicar. La página vuelve a probar
+    sola y cambia a la vista en vivo en cuanto el equipo responde.
+  </p>
+
+  <section class="ultimo">
+    <small>Último estado conocido</small>
+    <p id="ultimo">cargando…</p>
+  </section>
+
+  <section class="cifras" id="cifras" aria-live="polite"></section>
+
+  <section class="panel">
+    <h2><small id="historia-titulo">Respuestas correctas en el examen, por rotación</small></h2>
+    <div id="historia" class="historia"></div>
+    <p class="nota" id="historia-nota"></p>
+  </section>
+
+  <section class="panel">
+    <h2><small>Por sección · último examen</small></h2>
+    <p class="nota">
+      Barra: respuestas correctas a preguntas nunca entrenadas (la marca es la meta).
+      Pérdida: validación frente a su objetivo; <span class="ok">✓</span> = bajo el objetivo.
+    </p>
+    <div id="secciones" class="secciones"></div>
+  </section>
+
+  <footer class="pie">
+    <small>
+      Proyecto académico. Esta página la actualiza el propio equipo tras cada ronda de entrenamiento.
+      Hecha con Claude (Anthropic).
+    </small>
+  </footer>
+</main>
+</body>
+</html>
