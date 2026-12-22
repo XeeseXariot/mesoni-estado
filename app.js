@@ -18,6 +18,8 @@
     cinematica: "cinemática", adaptacion: "adaptación", robotica: "robótica", chile: "Chile", ghidra: "Ghidra",
     dos: "DOS", win98: "Windows 98" };
   const SVG = "http://www.w3.org/2000/svg";
+  // Grapefruit Aero: los colores del gráfico son los del tema en pantalla (variables --ga-*).
+  const ga = (n) => getComputedStyle(document.documentElement).getPropertyValue("--ga-" + n).trim();
   const $ = (id) => document.getElementById(id);
   const fuera = $("fuera"), conexion = $("conexion"), boton = $("probar");
   let modo = "buscando", fallos = 0, proximo = 0, reloj = 0, probando = false, error = "";
@@ -146,33 +148,35 @@
     const lo = Math.max(0, Math.floor((Math.min(...vals) - 15) / 25) * 25), hi = n;
     const x = (i) => mi + ((W - mi - md) * i) / (ex.length - 1);
     const y = (v) => ms + (H - ms - mb) * (1 - (v - lo) / (hi - lo));
+    const C = { linea: ga("borde-tarjeta"), eje: ga("texto2"), meta: ga("aviso"), texto: ga("texto"),
+      serie: ga("uva"), anillo: ga("panel") };
     const s = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
       "aria-label": `Respuestas correctas por rotación, de ${ex[0].ok} en la rotación ${ex[0].rot} a ${ex.at(-1).ok} en la ${ex.at(-1).rot}, sobre ${n}` });
     for (let v = Math.ceil(lo / 25) * 25; v <= hi; v += 25) {
-      s.append(sv("line", { x1: mi, x2: W - md, y1: y(v), y2: y(v), stroke: "#0d2740", "stroke-width": 1 }));
-      s.append(sv("text", { x: mi - 6, y: y(v) + 3, "text-anchor": "end", fill: "#6f93b0", "font-size": 9.5 }, v));
+      s.append(sv("line", { x1: mi, x2: W - md, y1: y(v), y2: y(v), stroke: C.linea, "stroke-width": 1 }));
+      s.append(sv("text", { x: mi - 6, y: y(v) + 3, "text-anchor": "end", fill: C.eje, "font-size": 12 }, v));
     }
     const ym = y(meta * n);
-    s.append(sv("line", { x1: mi, x2: W - md, y1: ym, y2: ym, stroke: "#ffb02e", "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
-    s.append(sv("text", { x: W - md + 6, y: ym + 3, fill: "#cfe6f7", "font-size": 10 }, `meta ${Math.round(meta * 100)} %`));
+    s.append(sv("line", { x1: mi, x2: W - md, y1: ym, y2: ym, stroke: C.meta, "stroke-width": 1.5, "stroke-dasharray": "5 4" }));
+    s.append(sv("text", { x: W - md + 6, y: ym + 3, fill: C.texto, "font-size": 12 }, `meta ${Math.round(meta * 100)} %`));
     s.append(sv("polyline", { points: ex.map((e, i) => `${x(i)},${y(e.ok)}`).join(" "), fill: "none",
-      stroke: "#35d6ff", "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+      stroke: C.serie, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
     const mejor = vals.indexOf(Math.max(...vals));
     ex.forEach((e, i) => {
       const texto = `Rotación ${e.rot} · ${e.ok}/${e.n} (${num((100 * e.ok) / e.n)} %) · ${fecha(e.ms, d.zona)}`;
       const g = sv("g", { class: "punto-h", tabindex: 0, "aria-label": texto });
       g.append(sv("circle", { cx: x(i), cy: y(e.ok), r: 14, fill: "transparent" }));
-      g.append(sv("circle", { class: "marca-h", cx: x(i), cy: y(e.ok), r: 4, fill: "#35d6ff", stroke: "#020710", "stroke-width": 2 }));
+      g.append(sv("circle", { class: "marca-h", cx: x(i), cy: y(e.ok), r: 4, fill: C.serie, stroke: C.anillo, "stroke-width": 2 }));
       const en = () => { const r = g.getBoundingClientRect(); mostrarTip(texto, r.left + r.width / 2, r.top); };
       g.addEventListener("mouseenter", en);
       g.addEventListener("focus", en);
       g.addEventListener("mouseleave", ocultarTip);
       g.addEventListener("blur", ocultarTip);
       s.append(g);
-      s.append(sv("text", { x: x(i), y: H - 8, "text-anchor": "middle", fill: "#6f93b0", "font-size": 9.5 }, `R${e.rot}`));
+      s.append(sv("text", { x: x(i), y: H - 8, "text-anchor": "middle", fill: C.eje, "font-size": 12 }, `R${e.rot}`));
       if (i === ex.length - 1 || i === mejor)
         s.append(sv("text", { x: x(i) + (i === ex.length - 1 ? 8 : 0), y: y(e.ok) - 9,
-          "text-anchor": i === ex.length - 1 ? "start" : "middle", fill: "#e8f6ff", "font-size": 10.5 }, e.ok));
+          "text-anchor": i === ex.length - 1 ? "start" : "middle", fill: C.texto, "font-size": 12, "font-weight": 700 }, e.ok));
     });
     caja.append(s);
     const u = ex.at(-1);
@@ -189,7 +193,7 @@
       const [nombre, color] = TEMA[t] || [t, "#a3afb8"];
       const ok = ss.reduce((a, s) => a + (s.ok || 0), 0), n = ss.reduce((a, s) => a + (s.n || 0), 0);
       caja.append(el("div", { class: "tema", estilo: { "--c": color } }, el("span", { class: "chip" }),
-        el("b", { texto: nombre.toUpperCase() }), el("span", { texto: `${ok}/${n} correctas` })));
+        el("b", { texto: nombre }), el("span", { texto: `${ok}/${n} correctas` })));
       for (const s of ss) {
         const corto = (s.s.startsWith(`${t}_`) ? s.s.slice(t.length + 1) : s.s).split("_")
           .map((w) => PALABRA[w] || w).join(" ");
@@ -208,7 +212,7 @@
   // ---------- conectado / desconectado ----------
   function ponerEstado(estado, detalle) {
     conexion.dataset.estado = estado;
-    $("con-estado").textContent = estado === "buscando" ? "BUSCANDO EL EQUIPO" : "EQUIPO DESCONECTADO";
+    $("con-estado").textContent = estado === "buscando" ? "Buscando el equipo" : "Equipo desconectado";
     $("con-detalle").textContent = detalle;
   }
 
@@ -217,7 +221,7 @@
     modo = "dentro";
     ocultarTip();
     marco = el("iframe", { class: "vivo", title: "Mesoni · entrenamiento en vivo", allow: "fullscreen",
-      referrerpolicy: "no-referrer", src: `${VIVO}/` });
+      referrerpolicy: "no-referrer", src: `${VIVO}/?tema=${window.GA ? GA.tema() : "diurno"}` });
     document.body.append(marco);
     fuera.classList.add("oculto");
     document.title = "Mesoni · entrenamiento en vivo";
@@ -273,6 +277,11 @@
   }
 
   boton.addEventListener("click", probar);
+  // Otro tema: se repinta el gráfico y la vista en vivo (si está adentro) cambia igual.
+  document.addEventListener("ga-tema", (e) => {
+    if (marco) marco.contentWindow.postMessage({ ga_tema: e.detail.tema }, VIVO);
+    else if (modo === "fuera") pintar();
+  });
   setInterval(tic, 1000);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && modo !== "dentro") probar();

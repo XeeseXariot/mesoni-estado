@@ -1,0 +1,313 @@
+/* Grapefruit Aero · temas Viñedo Diurno y Viñedo Nocturno.
+   GENERADO por herramientas/grapefruit-aero/tokens.py: no editar a mano (./roq diseno).
+   Todo opaco: sin transparencias ni desenfoque. Open Sans, Apache 2.0 (fuentes/LICENCIA.txt). */
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap;
+  src: url("fuentes/OpenSans-400.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("fuentes/OpenSans-600.woff2") format("woff2"); }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fuentes/OpenSans-700.woff2") format("woff2"); }
+:root {
+  --ga-r-ventana: 12px;
+  --ga-r-tarjeta: 10px;
+  --ga-r-control: 8px;
+  --ga-r-muestra: 6px;
+  --ga-r-progreso: 5px;
+  --ga-objetivo: 44px;
+  --ga-letra: "Open Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --ga-mono: "JetBrains Mono", "Fira Code", ui-monospace, "DejaVu Sans Mono", monospace;
+  --ga-letra-chica: 12px;
+}
+:root, [data-tema="diurno"] {
+  --ga-fondo: #F3FAFA;
+  --ga-panel: #FFFFFF;
+  --ga-barra: #F3E6F0;
+  --ga-hover: #E7D4E3;
+  --ga-borde: #DCC4D8;
+  --ga-borde-tarjeta: #E7D4E3;
+  --ga-track: #F1E6EF;
+  --ga-sombra: #B99AB4;
+  --ga-texto: #3A1836;
+  --ga-titulos: #5E2456;
+  --ga-texto2: #6B4A66;
+  --ga-enlace: #904287;
+  --ga-enlace-activo: #7D3A76;
+  --ga-foco: #3A1836;
+  --ga-seleccion: #398442;
+  --ga-sobre-seleccion: #FFFFFF;
+  --ga-bien: #2E6836;
+  --ga-en-curso: #26686F;
+  --ga-aviso: #6E5E22;
+  --ga-error: #9D3E3A;
+  --ga-texto-boton: #062906;
+  --ga-texto-principal: #FFFFFF;
+  --ga-enlace-cielo: #8A3F82;
+  --ga-borde-principal: #7D3A76;
+  --ga-borde-control: #82737F;
+  --ga-cielo-fondo: linear-gradient(180deg, #A9DDE2 0%, #D6EFF1 50%, #F3FAFA 100%);
+  --ga-tarjeta: linear-gradient(180deg, #FFFFFF, #F3E6F0);
+  --ga-tarjeta-arriba: #FFFFFF;
+  --ga-tarjeta-abajo: #F3E6F0;
+  --ga-menu: linear-gradient(180deg, #FBF4F9, #F3E6F0);
+  --ga-gel-principal: linear-gradient(180deg, #CF8FC8 0%, #AB56A2 50%, #9C4893 51%, #A6519C 100%);
+  --ga-gel-menu: linear-gradient(180deg, #8CC795 0%, #4A9E55 50%, #3B8A45 51%, #449450 100%);
+  --ga-gel-boton: linear-gradient(180deg, #A3DEA8 0%, #5BB867 50%, #4DAB59 51%, #57B463 100%);
+  --ga-uva: #A8509E;
+  --ga-uva-borde: #7D3A76;
+  --ga-uva-claro: #CF8FC8;
+  --ga-gel-uva: linear-gradient(180deg, #CF8FC8 0%, #AB56A2 50%, #9C4893 51%, #A6519C 100%);
+  --ga-orbe-uva: radial-gradient(circle at 35% 30%, #CF8FC8, #AB56A2 45%, #9C4893 100%);
+  --ga-hoja: #4DAF5A;
+  --ga-hoja-borde: #2F6E37;
+  --ga-hoja-claro: #8CC795;
+  --ga-gel-hoja: linear-gradient(180deg, #8CC795 0%, #4A9E55 50%, #3B8A45 51%, #449450 100%);
+  --ga-orbe-hoja: radial-gradient(circle at 35% 30%, #8CC795, #4A9E55 45%, #3B8A45 100%);
+  --ga-cielo: #3FA9B5;
+  --ga-cielo-borde: #2C767F;
+  --ga-cielo-claro: #95D0D6;
+  --ga-gel-cielo: linear-gradient(180deg, #95D0D6 0%, #45ACB7 50%, #3B9DA8 51%, #3EA7B3 100%);
+  --ga-orbe-cielo: radial-gradient(circle at 35% 30%, #95D0D6, #45ACB7 45%, #3B9DA8 100%);
+  --ga-sol: #D4B440;
+  --ga-sol-borde: #947E2D;
+  --ga-sol-claro: #E7D696;
+  --ga-gel-sol: linear-gradient(180deg, #E7D696 0%, #D5B646 50%, #C5A73C 51%, #D2B23F 100%);
+  --ga-orbe-sol: radial-gradient(circle at 35% 30%, #E7D696, #D5B646 45%, #C5A73C 100%);
+  --ga-vino: #C9504A;
+  --ga-vino-borde: #8D3834;
+  --ga-vino-claro: #E19F9B;
+  --ga-gel-vino: linear-gradient(180deg, #E19F9B 0%, #CB554F 50%, #BB4A45 51%, #C74F49 100%);
+  --ga-orbe-vino: radial-gradient(circle at 35% 30%, #E19F9B, #CB554F 45%, #BB4A45 100%);
+  --ga-noche: #3D5FD9;
+  --ga-noche-borde: #2B4398;
+  --ga-noche-claro: #94A7EA;
+  --ga-gel-noche: linear-gradient(180deg, #94A7EA 0%, #4364DA 50%, #3958CA 51%, #3C5ED7 100%);
+  --ga-orbe-noche: radial-gradient(circle at 35% 30%, #94A7EA, #4364DA 45%, #3958CA 100%);
+  --ga-sombra-dura: 0 2px 0 #B99AB4;
+  color-scheme: light;
+}
+[data-tema="nocturno"] {
+  --ga-fondo: #1C1430;
+  --ga-panel: #2A1F3D;
+  --ga-barra: #2F2345;
+  --ga-hover: #3C2F52;
+  --ga-borde: #4A3A60;
+  --ga-borde-tarjeta: #3C2F52;
+  --ga-track: #3A2C4F;
+  --ga-sombra: #0D0918;
+  --ga-texto: #F1E6F0;
+  --ga-titulos: #F3D9EF;
+  --ga-texto2: #C6B2C6;
+  --ga-enlace: #DDA6D6;
+  --ga-enlace-activo: #F0C8EA;
+  --ga-foco: #FFFFFF;
+  --ga-seleccion: #489A54;
+  --ga-sobre-seleccion: #1C1430;
+  --ga-bien: #6CC278;
+  --ga-en-curso: #5EC3CD;
+  --ga-aviso: #E6CF7A;
+  --ga-error: #E48580;
+  --ga-texto-boton: #1C1430;
+  --ga-texto-principal: #1C1430;
+  --ga-enlace-cielo: #DDA6D6;
+  --ga-borde-principal: #2F6E37;
+  --ga-borde-control: #867C95;
+  --ga-cielo-fondo: linear-gradient(180deg, #141029 0%, #1F1837 50%, #2A1F44 100%);
+  --ga-tarjeta: linear-gradient(180deg, #2A1F3D, #241A36);
+  --ga-tarjeta-arriba: #2A1F3D;
+  --ga-tarjeta-abajo: #241A36;
+  --ga-menu: linear-gradient(180deg, #2F2345, #281D3C);
+  --ga-gel-principal: linear-gradient(180deg, #9ED8A6 0%, #5AAE66 50%, #489A54 51%, #52A45E 100%);
+  --ga-gel-menu: linear-gradient(180deg, #9ED8A6 0%, #5AAE66 50%, #489A54 51%, #52A45E 100%);
+  --ga-gel-boton: linear-gradient(180deg, #9ED8A6 0%, #5AAE66 50%, #489A54 51%, #52A45E 100%);
+  --ga-uva: #C67BBD;
+  --ga-uva-borde: #6E3368;
+  --ga-uva-claro: #DDA6D6;
+  --ga-gel-uva: linear-gradient(180deg, #DDA6D6 0%, #B963AE 50%, #A4529A 51%, #AF5CA5 100%);
+  --ga-orbe-uva: radial-gradient(circle at 35% 30%, #DDA6D6, #B963AE 45%, #A4529A 100%);
+  --ga-hoja: #6CC278;
+  --ga-hoja-borde: #2F6E37;
+  --ga-hoja-claro: #9ED8A6;
+  --ga-gel-hoja: linear-gradient(180deg, #9ED8A6 0%, #5AAE66 50%, #489A54 51%, #52A45E 100%);
+  --ga-orbe-hoja: radial-gradient(circle at 35% 30%, #9ED8A6, #5AAE66 45%, #489A54 100%);
+  --ga-cielo: #5EC3CD;
+  --ga-cielo-borde: #428990;
+  --ga-cielo-claro: #A6DEE4;
+  --ga-gel-cielo: linear-gradient(180deg, #A6DEE4 0%, #63C5CF 50%, #57B5BF 51%, #5DC1CB 100%);
+  --ga-orbe-cielo: radial-gradient(circle at 35% 30%, #A6DEE4, #63C5CF 45%, #57B5BF 100%);
+  --ga-sol: #E6CF7A;
+  --ga-sol-borde: #A19155;
+  --ga-sol-claro: #F1E5B6;
+  --ga-gel-sol: linear-gradient(180deg, #F1E5B6 0%, #E7D07E 50%, #D6C171 51%, #E4CD79 100%);
+  --ga-orbe-sol: radial-gradient(circle at 35% 30%, #F1E5B6, #E7D07E 45%, #D6C171 100%);
+  --ga-vino: #E07069;
+  --ga-vino-borde: #9D4E4A;
+  --ga-vino-claro: #EEB0AD;
+  --ga-gel-vino: linear-gradient(180deg, #EEB0AD 0%, #E1746E 50%, #D06862 51%, #DE6F68 100%);
+  --ga-orbe-vino: radial-gradient(circle at 35% 30%, #EEB0AD, #E1746E 45%, #D06862 100%);
+  --ga-noche: #6F8AE8;
+  --ga-noche-borde: #4E61A2;
+  --ga-noche-claro: #B0BFF2;
+  --ga-gel-noche: linear-gradient(180deg, #B0BFF2 0%, #738EE9 50%, #6780D8 51%, #6E89E6 100%);
+  --ga-orbe-noche: radial-gradient(circle at 35% 30%, #B0BFF2, #738EE9 45%, #6780D8 100%);
+  --ga-sombra-dura: 0 2px 0 #0D0918;
+  color-scheme: dark;
+}
+/* Sin tema elegido, sigue al sistema. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema]) {
+    --ga-fondo: #1C1430;
+    --ga-panel: #2A1F3D;
+    --ga-barra: #2F2345;
+    --ga-hover: #3C2F52;
+    --ga-borde: #4A3A60;
+    --ga-borde-tarjeta: #3C2F52;
+    --ga-track: #3A2C4F;
+    --ga-sombra: #0D0918;
+    --ga-texto: #F1E6F0;
+    --ga-titulos: #F3D9EF;
+    --ga-texto2: #C6B2C6;
+    --ga-enlace: #DDA6D6;
+    --ga-enlace-activo: #F0C8EA;
+    --ga-foco: #FFFFFF;
+    --ga-seleccion: #489A54;
+    --ga-sobre-seleccion: #1C1430;
+    --ga-bien: #6CC278;
+    --ga-en-curso: #5EC3CD;
+    --ga-aviso: #E6CF7A;
+    --ga-error: #E48580;
+    --ga-texto-boton: #1C1430;
+    --ga-texto-principal: #1C1430;
+    --ga-enlace-cielo: #DDA6D6;
+    --ga-borde-principal: #2F6E37;
+    --ga-borde-control: #867C95;
+    --ga-cielo-fondo: linear-gradient(180deg, #141029 0%, #1F1837 50%, #2A1F44 100%);
+    --ga-tarjeta: linear-gradient(180deg, #2A1F3D, #241A36);
+    --ga-tarjeta-arriba: #2A1F3D;
+    --ga-tarjeta-abajo: #241A36;
+    --ga-menu: linear-gradient(180deg, #2F2345, #281D3C);
+    --ga-gel-principal: linear-gradient(180deg, #9ED8A6 0%, #5AAE66 50%, #489A54 51%, #52A45E 100%);
+    --ga-gel-menu: linear-gradient(180deg, #9ED8A6 0%, #5AAE66 50%, #489A54 51%, #52A45E 100%);
+    --ga-gel-boton: linear-gradient(180deg, #9ED8A6 0%, #5AAE66 50%, #489A54 51%, #52A45E 100%);
+    --ga-uva: #C67BBD;
+    --ga-uva-borde: #6E3368;
+    --ga-uva-claro: #DDA6D6;
+    --ga-gel-uva: linear-gradient(180deg, #DDA6D6 0%, #B963AE 50%, #A4529A 51%, #AF5CA5 100%);
+    --ga-orbe-uva: radial-gradient(circle at 35% 30%, #DDA6D6, #B963AE 45%, #A4529A 100%);
+    --ga-hoja: #6CC278;
+    --ga-hoja-borde: #2F6E37;
+    --ga-hoja-claro: #9ED8A6;
+    --ga-gel-hoja: linear-gradient(180deg, #9ED8A6 0%, #5AAE66 50%, #489A54 51%, #52A45E 100%);
+    --ga-orbe-hoja: radial-gradient(circle at 35% 30%, #9ED8A6, #5AAE66 45%, #489A54 100%);
+    --ga-cielo: #5EC3CD;
+    --ga-cielo-borde: #428990;
+    --ga-cielo-claro: #A6DEE4;
+    --ga-gel-cielo: linear-gradient(180deg, #A6DEE4 0%, #63C5CF 50%, #57B5BF 51%, #5DC1CB 100%);
+    --ga-orbe-cielo: radial-gradient(circle at 35% 30%, #A6DEE4, #63C5CF 45%, #57B5BF 100%);
+    --ga-sol: #E6CF7A;
+    --ga-sol-borde: #A19155;
+    --ga-sol-claro: #F1E5B6;
+    --ga-gel-sol: linear-gradient(180deg, #F1E5B6 0%, #E7D07E 50%, #D6C171 51%, #E4CD79 100%);
+    --ga-orbe-sol: radial-gradient(circle at 35% 30%, #F1E5B6, #E7D07E 45%, #D6C171 100%);
+    --ga-vino: #E07069;
+    --ga-vino-borde: #9D4E4A;
+    --ga-vino-claro: #EEB0AD;
+    --ga-gel-vino: linear-gradient(180deg, #EEB0AD 0%, #E1746E 50%, #D06862 51%, #DE6F68 100%);
+    --ga-orbe-vino: radial-gradient(circle at 35% 30%, #EEB0AD, #E1746E 45%, #D06862 100%);
+    --ga-noche: #6F8AE8;
+    --ga-noche-borde: #4E61A2;
+    --ga-noche-claro: #B0BFF2;
+    --ga-gel-noche: linear-gradient(180deg, #B0BFF2 0%, #738EE9 50%, #6780D8 51%, #6E89E6 100%);
+    --ga-orbe-noche: radial-gradient(circle at 35% 30%, #B0BFF2, #738EE9 45%, #6780D8 100%);
+    --ga-sombra-dura: 0 2px 0 #0D0918;
+    color-scheme: dark;
+  }
+}
+
+/* ── componentes (herramientas/grapefruit-aero/componentes.css) ──
+   Todo opaco y con radios de celular, nunca píldora. Los 44 px son el alto de
+   los botones; .ga-chico (28 px) es para controles densos, como en PrismaLyzer
+   («Proporciones», D-024). */
+.ga-base {
+  background: var(--ga-fondo);
+  color: var(--ga-texto);
+  font-family: var(--ga-letra);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: var(--ga-borde) var(--ga-track);
+}
+.ga-base a { color: var(--ga-enlace); }
+.ga-base a:hover { color: var(--ga-enlace-activo); }
+.ga-base h1, .ga-base h2, .ga-base h3, .ga-titulo { color: var(--ga-titulos); font-weight: 700; }
+.ga-cielo { background: var(--ga-cielo-fondo); }
+/* Enlaces puestos directo sobre el cielo (no sobre una tarjeta). */
+.ga-sobre-cielo a, a.ga-sobre-cielo { color: var(--ga-enlace-cielo); }
+
+.ga-tarjeta {
+  background: var(--ga-tarjeta);
+  border: 1px solid var(--ga-borde-tarjeta);
+  border-radius: var(--ga-r-tarjeta);
+  box-shadow: var(--ga-sombra-dura);
+}
+.ga-menu {
+  background: var(--ga-menu);
+  border: 1px solid var(--ga-borde);
+  border-radius: var(--ga-r-control);
+}
+
+.ga-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--ga-objetivo); padding: 0 16px;
+  border: 1px solid var(--ga-borde-control); border-radius: var(--ga-r-control);
+  background: var(--ga-menu); color: var(--ga-texto);
+  font: 600 14px/1.2 var(--ga-letra); cursor: pointer; text-decoration: none;
+}
+.ga-boton.ga-chico { min-height: 28px; padding: 0 10px; font-size: 12px; gap: 6px; }
+.ga-boton:hover { background: var(--ga-hover); color: var(--ga-texto); }
+.ga-boton:focus-visible, .ga-foco:focus-visible { outline: 2px solid var(--ga-foco); outline-offset: 2px; }
+/* Encendido (pestaña elegida, conmutador): el gel «botón» de hoja. */
+.ga-boton[aria-pressed="true"], .ga-boton.ga-activo {
+  background: var(--ga-gel-boton); color: var(--ga-texto-boton); border-color: var(--ga-hoja-borde);
+}
+/* El botón principal de la pantalla. */
+.ga-boton.ga-principal {
+  background: var(--ga-gel-principal); color: var(--ga-texto-principal); border-color: var(--ga-borde-principal);
+}
+.ga-boton:disabled { cursor: default; color: var(--ga-texto2); background: var(--ga-barra); }
+
+.ga-campo {
+  min-height: 28px; padding: 0 10px; border: 1px solid var(--ga-borde-control); border-radius: var(--ga-r-control);
+  background: var(--ga-panel); color: var(--ga-texto); font: 400 14px var(--ga-letra);
+}
+
+/* Íconos en orbe: degradado radial con el brillo a 35 % 30 % y trazo blanco. */
+.ga-orbe {
+  display: inline-grid; place-items: center; flex: none;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--ga-orbe-uva); color: #FFFFFF;
+  border: 1px solid var(--ga-uva-borde);
+}
+.ga-orbe svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ga-orbe.hoja { background: var(--ga-orbe-hoja); border-color: var(--ga-hoja-borde); }
+.ga-orbe.cielo { background: var(--ga-orbe-cielo); border-color: var(--ga-cielo-borde); }
+.ga-orbe.sol { background: var(--ga-orbe-sol); border-color: var(--ga-sol-borde); }
+.ga-orbe.vino { background: var(--ga-orbe-vino); border-color: var(--ga-vino-borde); }
+.ga-orbe.noche { background: var(--ga-orbe-noche); border-color: var(--ga-noche-borde); }
+
+.ga-progreso { position: relative; height: 10px; border-radius: var(--ga-r-progreso); background: var(--ga-track); overflow: hidden; }
+.ga-progreso > i { position: absolute; inset: 0 auto 0 0; border-radius: var(--ga-r-progreso); background: var(--ga-gel-boton); }
+
+.ga-muestra { display: inline-block; width: 14px; height: 14px; border-radius: var(--ga-r-muestra); border: 1px solid var(--ga-borde); flex: none; }
+
+/* Estados: siempre con ícono o palabra, nunca solo el color. */
+.ga-bien { color: var(--ga-bien); }
+.ga-en-curso { color: var(--ga-en-curso); }
+.ga-aviso { color: var(--ga-aviso); }
+.ga-error { color: var(--ga-error); }
+.ga-tenue { color: var(--ga-texto2); }
+
+/* Selector de tema (grapefruit-aero.js): Sistema, Diurno y Nocturno, con cuatro muestras cada uno. */
+.ga-selector { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.ga-selector .ga-boton { gap: 6px; }
+.ga-selector .ga-muestras { display: inline-flex; gap: 2px; }
+.ga-selector .ga-muestra { width: 12px; height: 12px; border-radius: var(--ga-r-muestra); }

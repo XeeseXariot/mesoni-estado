@@ -1,16 +1,18 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-ga-defecto="sistema">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mesoni · entrenamiento</title>
 <meta name="description" content="Estado del entrenamiento de Mesoni, un asistente de cocina de un proyecto académico: en vivo cuando su equipo está conectado; si no, el último estado que publicó.">
-<meta name="theme-color" content="#020710">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://train-vivo.xeesexariot.dev; frame-src https://train-vivo.xeesexariot.dev; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#F3FAFA">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://train-vivo.xeesexariot.dev; frame-src https://train-vivo.xeesexariot.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
-<link rel="stylesheet" href="estilo.css">
-<script src="app.js" defer></script>
+<link rel="stylesheet" href="ga/grapefruit-aero.css?v=ga1">
+<link rel="stylesheet" href="estilo.css?v=ga1">
+<script src="ga/grapefruit-aero.js?v=ga1"></script>
+<script src="app.js?v=ga1" defer></script>
 </head>
 <body>
 <main id="fuera" class="fuera">
@@ -22,11 +24,12 @@
     <div class="conexion" id="conexion" data-estado="buscando">
       <span class="punto" aria-hidden="true"></span>
       <div class="con-texto">
-        <b id="con-estado">BUSCANDO EL EQUIPO</b>
+        <b id="con-estado">Buscando el equipo</b>
         <small id="con-detalle">probando la conexión con el equipo…</small>
       </div>
-      <button id="probar" type="button">PROBAR AHORA</button>
+      <button id="probar" type="button">Probar ahora</button>
     </div>
+    <div class="tema-sel" data-ga-selector></div>
   </header>
 
   <p class="explica">
@@ -43,13 +46,13 @@
   <section class="cifras" id="cifras" aria-live="polite"></section>
 
   <section class="panel">
-    <h2><small id="historia-titulo">Respuestas correctas en el examen, por rotación</small></h2>
+    <h2 id="historia-titulo">Respuestas correctas en el examen, por rotación</h2>
     <div id="historia" class="historia"></div>
     <p class="nota" id="historia-nota"></p>
   </section>
 
   <section class="panel">
-    <h2><small>Por sección · último examen</small></h2>
+    <h2>Por sección · último examen</h2>
     <p class="nota">
       Barra: respuestas correctas a preguntas nunca entrenadas (la marca es la meta).
       Pérdida: validación frente a su objetivo; <span class="ok">✓</span> = bajo el objetivo.

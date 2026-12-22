@@ -1,0 +1,3 @@
+Open Sans (Regular, Semibold y Bold): Digitized data copyright (c) 2010-2011, Google Corporation.
+Licencia Apache 2.0: http://www.apache.org/licenses/LICENSE-2.0
+Subconjunto en woff2 (latín, puntuación y flechas) de los archivos originales, sin otros cambios, para el estilo «Grapefruit Aero» (temas Viñedo Diurno y Viñedo Nocturno).
